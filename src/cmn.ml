@@ -256,6 +256,7 @@ let jconst2const = function
   | `Class c -> `Class c
   | `MethodType md -> `MethodType md
   | `MethodHandle mh -> `MethodHandle mh
+  | `Dynamic _ -> assert false (* TODO: CONSTANT_Dynamic not fully supported *)
 
 
 
@@ -273,6 +274,7 @@ let print_const = function
   | `Class c -> Printf.sprintf "%s" (JDumpBasics.object_value_signature c)
   | `MethodType md -> assert false (* TODO Java8 *)
   | `MethodHandle mh -> assert false (* TODO Java8  *)
+  | `Dynamic _ -> "<Dynamic>"
               
 
 let print_unop = function

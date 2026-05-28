@@ -531,6 +531,10 @@ let convert_const = function
   | `MethodHandle _
   | `MethodType _ ->
     Op32
+  | `Dynamic (_, fs) ->
+    (match JBasics.fs_type fs with
+     | TBasic `Long | TBasic `Double -> Op64
+     | _ -> Op32)
   | `Long _ | `Double _ ->
     Op64
 
@@ -1048,6 +1052,17 @@ module BCV = struct
             Float
           | `Double _ ->
             Double
+          | `Dynamic (_, fs) ->
+            (match JBasics.fs_type fs with
+             | JBasics.TBasic `Long -> Long
+             | JBasics.TBasic `Double -> Double
+             | JBasics.TBasic `Float -> Float
+             | JBasics.TBasic `Int
+             | JBasics.TBasic `Short
+             | JBasics.TBasic `Char
+             | JBasics.TBasic `Byte
+             | JBasics.TBasic `Bool -> Int
+             | _ -> Object)
         in
         (c :: s, l)
     | JCode.OpLoad (_, n) ->
